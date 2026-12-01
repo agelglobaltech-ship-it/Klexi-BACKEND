@@ -10,7 +10,8 @@ data class RegistroMenorRequest(
     val nombreTutor: String,
     val userTutor: String,
     val correoTutor: String,
-    val contrasena: String
+    val contrasena: String,
+    val contrasenaTutor: String
 )
 
 @Serializable
@@ -34,5 +35,6 @@ data class AuthResponse(
     val mensaje: String,
     val usuarioId: Int? = null,
     val rolId: Int? = null,
-    val nombreCompleto: String? = null
+    val nombreCompleto: String? = null,
+    val token: String? = null
 )
