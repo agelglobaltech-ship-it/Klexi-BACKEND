@@ -8,14 +8,23 @@ object DatabaseFactory {
     fun init() {
         val config = HikariConfig().apply {
             driverClassName = "com.mysql.cj.jdbc.Driver"
-            jdbcUrl = "jdbc:mysql://localhost:3306/klexi_db?useSSL=false&serverTimezone=UTC&allowPublicRetrieval=true"
-            username = "root"
-            password = "NuevaClave2026!"
-            maximumPoolSize = 10
+
+            jdbcUrl = System.getenv("DB_URL")
+                ?: error("DB_URL no configurada")
+
+            username = System.getenv("DB_USER")
+                ?: error("DB_USER no configurado")
+
+            password = System.getenv("DB_PASSWORD")
+                ?: error("DB_PASSWORD no configurada")
+
+            maximumPoolSize = 5
             isAutoCommit = false
             transactionIsolation = "TRANSACTION_REPEATABLE_READ"
+
             validate()
         }
+
         Database.connect(HikariDataSource(config))
     }
 }
