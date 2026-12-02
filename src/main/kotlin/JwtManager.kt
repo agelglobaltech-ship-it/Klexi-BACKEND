@@ -1,8 +1,10 @@
+
 package com.example
 
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import java.util.Date
+import java.util.UUID
 
 object JwtManager {
 
@@ -26,9 +28,11 @@ object JwtManager {
     }
 
     fun generateToken(usuarioId: Int, rolId: Int): String {
+
         val now = System.currentTimeMillis()
 
         return JWT.create()
+            .withJWTId(UUID.randomUUID().toString())
             .withIssuer(ISSUER)
             .withAudience(AUDIENCE)
             .withSubject(usuarioId.toString())
@@ -44,6 +48,7 @@ object JwtManager {
             .withIssuer(ISSUER)
             .withAudience(AUDIENCE)
             .withClaimPresence("exp")
+            .withClaimPresence("jti")
             .build()
     }
 }
